@@ -39,7 +39,6 @@
 У цій простій імплементації **ВІДСУТНІ**:
 
 - Гра двох людей.
-- Рівні складності.
 - Вибір, хто ходить першим (першим завжди ходить X).
 - Поле іншого розміру (4x4, 5x5).
 - Рахунок між кількома партіями.
@@ -74,7 +73,7 @@
   - `readCell()`: зчитує номер клітинки.
 - `service.ConsoleGameInput` (implements `GameInput`): реалізація, що читає з консолі.
 - **`interfaces.GameDisplay`**: інтерфейс для виведення.
-  - `showWelcome()`, `showBoard(Board board)`, `showMessage(String message)`, `showResult(GameStatus status)`.
+  - `showWelcome()`, `showBoard(Board board)`, `showMessage(String message)`, `showResult(GameStatus status, Mark humanMark)`: за символом людини визначає, чи це перемога, поразка чи нічия.
 - `service.ConsoleGameDisplay` (implements `GameDisplay`): реалізація, що пише в консоль.
 - `GameController`: головний клас, що керує грою. Отримує всі залежності (`Player` людини, `Player` комп'ютера, `GameRules`, `GameDisplay`, `GameInput`, `Board`) через конструктор. На початку `playGame()` питає в людини символ, призначає комп'ютеру інший і дає першу чергу тому, хто грає за X. Гравці символ не зберігають: він передається в `getMove(board, mark)`.
 - `Main`: створює конкретні об'єкти та передає їх у `GameController`.
@@ -142,7 +141,7 @@ classDiagram
         +showWelcome()
         +showBoard(Board)
         +showMessage(String)
-        +showResult(GameStatus)
+        +showResult(GameStatus, Mark)
     }
 
     class HumanPlayer {
@@ -168,7 +167,7 @@ classDiagram
         +showWelcome()
         +showBoard(Board)
         +showMessage(String)
-        +showResult(GameStatus)
+        +showResult(GameStatus, Mark)
     }
 
     Main ..> GameController : creates
@@ -195,3 +194,4 @@ classDiagram
     ConsoleGameInput ..|> GameInput : implements
     ConsoleGameDisplay ..|> GameDisplay : implements
 ```
+
