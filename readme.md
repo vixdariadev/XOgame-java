@@ -38,7 +38,7 @@
 
 У цій простій імплементації **ВІДСУТНІ**:
 
-- Гра двох людей.
+- Гра двох людей, та комп'ютера проти комп'ютера.
 - Вибір, хто ходить першим (першим завжди ходить X).
 - Поле іншого розміру (4x4, 5x5).
 - Рахунок між кількома партіями.
@@ -50,7 +50,7 @@
 ### 2.1. Архітектурні принципи
 
 - **SRP (Single Responsibility):** логіка розділена на компоненти: `Board` (зберігає стан поля), `GameRules` (перевіряє ходи та визначає результат), `Player` (приймає рішення про хід), `GameInput` (зчитує введення), `GameDisplay` (виводить інформацію), `GameController` (керує грою).
-- **DIP (Dependency Inversion):** `GameController` (високорівневий модуль) не залежатиме від `HumanPlayer`, `RandomComputerPlayer` чи `ConsoleGameDisplay` (низькорівневі модулі), а від їхніх абстракцій (`Player`, `GameRules`, `GameDisplay`, `GameInput`). Усі залежності передаються через конструктор.
+- **DIP (Dependency Inversion):** `GameController` (високорівневий модуль) не залежатиме від конкретного способу введення чи виведення (`ConsoleGameInput`, `ConsoleGameDisplay`), а працюватиме через абстракції (`GameInput`, `GameDisplay`, `Player`, `GameRules`). Завдяки інтерфейсу `GameInput` логіка гри не прив'язана до консолі: у майбутньому джерело вибору символу (`readMark()`) та номеру клітинки (`readCell()`) можна легко замінити на отримання команд із месенджера чи іншого інтерфейсу без зміни коду гри.
 
 ### 2.2. Компоненти (інтерфейси та класи)
 
@@ -68,10 +68,10 @@
   - `isValidMove(Board board, int cell)`: чи можна поставити символ у клітинку.
   - `getStatus(Board board)`: визначає, чи гра триває, хто виграв або нічия.
 - `service.StandardGameRules` (implements `GameRules`): конкретна реалізація правил (перевірка 8 виграшних ліній).
-- **`interfaces.GameInput`**: інтерфейс для введення.
+- **`interfaces.GameInput`**: інтерфейс-абстракція джерела даних від користувача (дозволяє отримувати вибір символу та хід із консолі, месенджера тощо).
   - `readMark()`: зчитує вибір символу (X або O).
   - `readCell()`: зчитує номер клітинки.
-- `service.ConsoleGameInput` (implements `GameInput`): реалізація, що читає з консолі.
+- `service.ConsoleGameInput` (implements `GameInput`): конкретна реалізація, що зчитує вибір символу та хід із консолі.
 - **`interfaces.GameDisplay`**: інтерфейс для виведення.
   - `showWelcome()`, `showBoard(Board board)`, `showMessage(String message)`, `showResult(GameStatus status, Mark humanMark)`: за символом людини визначає, чи це перемога, поразка чи нічия.
 - `service.ConsoleGameDisplay` (implements `GameDisplay`): реалізація, що пише в консоль.
