@@ -53,13 +53,11 @@ public class ConsoleGameDisplay implements GameDisplay {
             System.out.println("Нічия! Вільних клітинок більше немає.");
             return;
         }
-        boolean humanWon = (status == GameStatus.X_WON && humanMark == Mark.X)
-                || (status == GameStatus.O_WON && humanMark == Mark.O);
 
-        if (humanWon) {
-            System.out.println("Вітаємо! Ви перемогли!");
-        } else {
-            System.out.println("Ви програли! Переміг комп'ютер.");
-        }
+        // --- Початок моїх змін: універсальний вивід переможця для обох режимів гри ---
+        // Раніше тут писало "Ви перемогли / Ви програли", що некоректно для режиму Комп'ютер проти Комп'ютера
+        Mark winnerMark = (status == GameStatus.X_WON) ? Mark.X : Mark.O;
+        System.out.println("Гра завершена! Переміг гравець " + winnerMark + "!");
+        // --- Кінець моїх змін ---
     }
 }
